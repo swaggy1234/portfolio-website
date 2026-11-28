@@ -24,8 +24,8 @@ function fitVideoContain(videoWidth, videoHeight, viewWidth, viewHeight) {
   const width = videoWidth * scale;
   const height = videoHeight * scale;
   return {
-    // Keep the source's cropped arm flush with the screen's top/right edges.
-    x: viewWidth - width,
+    // Match the video's center-top object position for the monogram overlay.
+    x: (viewWidth - width) / 2,
     y: 0,
     width,
     height,

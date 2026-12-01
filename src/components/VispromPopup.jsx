@@ -116,7 +116,9 @@ export default function VispromPopup({
   if (!open) return null;
   if (!isVisprom && !projectUrl) return null;
 
-  const openHref = pdfUrl || activeContentUrl || projectUrl;
+  const openHref = isVisprom && view === 'demo'
+    ? resolvedOnlineUrl.split('?')[0]
+    : activeContentUrl || projectUrl;
   const showPdfFrame = (isPdf && !isVisprom) || (isVisprom && view === 'paper');
 
   return (
